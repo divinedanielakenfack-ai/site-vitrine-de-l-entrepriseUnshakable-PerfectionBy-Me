@@ -1,0 +1,397 @@
+
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========== HEADER RESPONSIVE ========== */
+header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: rgb(228, 225, 91);
+    font-weight: 300;
+}
+
+/* Menu hamburger pour mobile */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 5px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 2rem;
+    transition: all 0.3s ease;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: clamp(0.8rem, 3vw, 1rem);
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: all 0.3s ease;
+    position: relative;
+    white-space: nowrap;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #e94560;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+     color: rgb(228, 225, 91);
+}
+
+/* ========== CONTACT CONTAINER RESPONSIVE ========== */
+.contact-container {
+    max-width: 800px;
+    width: 90%;
+    margin: 2rem auto;
+    padding: clamp(1rem, 5vw, 2rem);
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    flex: 1;
+}
+
+.contact-container h1 {
+    text-align: center;
+    color: #1a1a2e;
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    margin-bottom: 0.5rem;
+    word-break: break-word;
+}
+
+.sous-titre {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2rem;
+    font-size: clamp(0.85rem, 3vw, 1rem);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #1a1a2e;
+    font-size: clamp(0.85rem, 3vw, 1rem);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: clamp(10px, 3vw, 12px) clamp(12px, 3vw, 15px);
+    border: 2px solid #e1e1e1;
+    border-radius: 10px;
+    font-size: clamp(0.85rem, 3vw, 1rem);
+    transition: all 0.3s ease;
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #e94560;
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1);
+}
+
+.form-group input.error,
+.form-group textarea.error {
+    border-color: #dc3545;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+#submitBtn {
+    width: 100%;
+    padding: clamp(12px, 4vw, 14px);
+    background: linear-gradient(135deg, #9f45e9 0%, #c62a4a 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#submitBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(201, 214, 14, 0.938);
+}
+
+#submitBtn:active {
+    transform: translateY(0);
+}
+
+.btn-spinner {
+    display: none;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.6s linear infinite;
+}
+
+#submitBtn.loading .btn-text {
+    display: none;
+}
+
+#submitBtn.loading .btn-spinner {
+    display: block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.info {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: clamp(0.7rem, 3vw, 0.85rem);
+    color: #888;
+}
+
+/* ========== FOOTER RESPONSIVE ========== */
+footer {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+    color: #fff;
+    text-align: center;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    margin-top: 2rem;
+}
+
+footer p {
+    margin: 0;
+    font-size: clamp(0.75rem, 3vw, 0.9rem);
+    color: #aaa;
+}
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+
+/* Tablette et mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+    
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 1rem;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    
+    nav.show {
+        display: flex;
+    }
+    
+    nav a {
+        padding: 12px 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        white-space: normal;
+        text-align: center;
+    }
+    
+    nav a::after {
+        display: none;
+    }
+    
+    nav a:hover {
+        background: rgba(233, 69, 96, 0.2);
+        padding-left: 20px;
+    }
+    
+    .contact-container {
+        width: 92%;
+        margin: 1.5rem auto;
+    }
+}
+
+/* Petit mobile (max-width: 480px) */
+@media (max-width: 480px) {
+    header {
+        padding: 0.8rem 4%;
+    }
+    
+    .logo {
+        font-size: 1.2rem;
+    }
+    
+    .menu-toggle span {
+        width: 22px;
+        height: 2.5px;
+        margin: 2.5px 0;
+    }
+    
+    .contact-container {
+        width: 95%;
+        margin: 1rem auto;
+        padding: 1rem;
+        border-radius: 15px;
+    }
+    
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+        padding: 10px 12px;
+    }
+}
+
+/* Grand écran (min-width: 1200px) */
+@media (min-width: 1200px) {
+    .contact-container {
+        max-width: 900px;
+    }
+    
+    header {
+        padding: 1rem 8%;
+    }
+}
+
+/* Très grand écran (min-width: 1600px) */
+@media (min-width: 1600px) {
+    .contact-container {
+        max-width: 1000px;
+    }
+    
+    header {
+        padding: 1.2rem 10%;
+    }
+}
+
+/* Orientation paysage sur mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .contact-container {
+        margin: 0.5rem auto;
+    }
+    
+    .form-group {
+        margin-bottom: 0.8rem;
+    }
+    
+    textarea {
+        min-height: 80px;
+    }
+}
+
+/* Support des écrans pliables */
+@media (max-width: 280px) {
+    .logo {
+        font-size: 1rem;
+    }
+    
+    .contact-container h1 {
+        font-size: 1.2rem;
+    }
+    
+    .form-group label {
+        font-size: 0.75rem;
+    }
+}
+
+/* Préférence de réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Améliorations tactiles pour mobile */
+@media (pointer: coarse) {
+    nav a,
+    button,
+    .menu-toggle {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px;
+    }
+}

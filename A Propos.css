@@ -1,0 +1,412 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fef9f0;
+    color: rgb(228, 225, 91);
+    line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: black;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#bg {
+    height: 85vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url(produit.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    flex: 1;
+}
+
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: rgb(228, 225, 91);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding: 5px 0;
+}
+
+nav a:hover {
+   color: rgb(228, 225, 91);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ===== SÉLECTEUR DE TYPE DE PEAU ===== */
+.skin-selector {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.skin-selector h3 { color: rgb(7, 7, 6);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.skin-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.skin-btn {
+    background: #f0e4d8;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2c1810;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.skin-btn:hover {
+    background: #e67e22;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.skin-btn.active {
+    background: #c0392b;
+    color: white;
+    box-shadow: 0 4px 10px rgba(192,57,43,0.3);
+}
+
+/* Messages personnalisés selon peau */
+.skin-message {
+    margin-top: 20px;
+    padding: 15px 20px;
+    border-radius: 15px;
+    font-size: 1rem;
+    animation: fadeIn 0.5s ease;
+}
+
+.skin-message.dry {
+    background: #e8f4f8;
+    border-left: 5px solid #3498db;
+    color: #1a5276;
+}
+
+.skin-message.oily {
+    background: #fef5e8;
+    border-left: 5px solid #e67e22;
+    color: #7e5109;
+}
+
+.skin-message.combination {
+    background: #eaf7ea;
+    border-left: 5px solid #27ae60;
+    color: #1e6b3b;
+}
+
+.skin-message.sensitive {
+    background: #fdecea;
+    border-left: 5px solid #e74c3c;
+    color: #922b21;
+}
+
+.skin-message.mature {
+    background: #f4ecf7;
+    border-left: 5px solid #8e44ad;
+    color: #6c3483;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== PAGE À PROPOS ===== */
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.about-header {
+    text-align: center;
+    margin-bottom: 40px;}
+    
+
+.about-header h1 {
+    font-size: 2.5rem;
+  color: rgb(228, 225, 91);
+    margin-bottom: 10px;
+}
+
+.about-header .sous-titre {
+    font-size: 1.2rem;
+    color:black;
+    font-style: italic;
+}
+
+/* Grille des valeurs */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.about-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+}
+
+.about-card .emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.about-card h3 {
+    color: #2c1810;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.about-card p {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* Sections texte */
+.about-section {
+    margin-bottom: 40px;
+}
+
+.about-section h2 {
+    color: black;
+    font-size: 1.8rem;
+    margin: 30px 0 15px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e67e22;
+    display: inline-block;
+}
+
+.about-section p {
+    margin-bottom: 15px;
+    text-align: justify;
+    color: #555;
+}
+
+.about section p{
+    color: #555;
+
+}
+.about-section ul {
+    margin: 15px 0 20px 30px;
+    color: #555;
+}
+
+.about-section li {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+/* Recommandations personnalisées */
+.recommendations {
+    background: linear-gradient(135deg, #fef5e8 0%, #fff8f0 100%);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 40px 0;
+    border: 1px solid #575453;
+}
+
+.recommendations h3 {
+    color: #c0392b;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.rec-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.rec-content.active-rec {
+    display: block;
+}
+
+.rec-content ul {
+    list-style: none;
+    padding-left: 0;
+    color: #555;
+}
+
+.rec-content p{
+    color: #555;
+}
+
+.rec-content li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #f0c0a8;
+}
+
+.rec-content li:last-child {
+    border-bottom: none;
+}
+
+/* Mission */
+.about-mission {
+    background: #fef5e8;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    margin: 40px 0;
+}
+
+.about-mission h2 {
+    color: #c0392b;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+ .about-mission p{
+    color: #555;
+ }
+/* Signature */
+.signature {
+    text-align: center;
+    margin-top: 40px;
+    padding: 30px;
+    background: black;
+    border-radius: 20px;
+    color: white;
+}
+
+.signature p {
+    font-size: 1.2rem;
+}
+
+.signature strong {
+     color: rgb(228, 225, 91);
+}
+
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+    }
+    
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-top: 15px;
+        background: #3e2720;
+        padding: 15px;
+        border-radius: 12px;
+    }
+    
+    nav.show {
+        display: flex;
+    }
+    
+    .menu-btn {
+        display: block;
+    }
+    
+    .about-header h1 {
+        font-size: 1.9rem;
+    }
+    
+    .about-container {
+        padding: 25px 18px;
+    }
+    
+    .about-section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .about-mission {
+        padding: 25px;
+    }
+    
+    .skin-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.3rem;
+    }
+    
+    .about-header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .about-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .recommendations {
+        padding: 20px;
+    }
+}
+
+
+

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>À propos - Unshakable Perfection | Cosmétiques naturels</title>
+    <link rel="stylesheet" href="A Propos.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Unshakable<span>Perfection</span></div>
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+        <nav id="mainNav">
+            <a href="index.html">Accueil</a>
+            <a href="apropos.html">À propos</a>
+            <a href="services.html">Services</a>
+            <a href="Produits.html">Produits</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <div id="bg">
+
+        <main class="about-container">
+
+            <div class="about-header">
+                <h1>Unshakable Perfection</h1>
+                <p class="sous-titre">Le meilleur choix pour votre bien-etre✨</p>
+            </div>
+
+            <!-- 🧴 SÉLECTEUR DE TYPE DE PEAU -->
+            <div class="skin-selector">
+                <h3>🧖‍♀️ Section Conseil: <br> Quelle est votre type de peau ?</h3>
+                <div class="skin-buttons">
+                    <button class="skin-btn" data-skin="dry">💧 Peau sèche</button>
+                    <button class="skin-btn" data-skin="oily">✨ Peau grasse</button>
+                    <button class="skin-btn" data-skin="combination">⚖️ Peau mixte</button>
+                    <button class="skin-btn" data-skin="sensitive">🌸 Peau sensible</button>
+                    <button class="skin-btn" data-skin="mature">🌟 Peau mature</button>
+                </div>
+                <div id="skinMessage" class="skin-message">
+                    👆 Sélectionnez votre type de peau pour des conseils personnalisés
+                </div>
+            </div>
+
+            <!-- Section texte détaillée -->
+            <div class="about-section">
+                <br>
+                <br>
+                <br>
+                <h2>Notre histoire</h2>
+                <p><strong>Unshakable Perfection</strong> est une entreprise cosmétique dédiée
+                    à la distribution de produits de beauté 100% naturels. Notre aventure a commencé avec une conviction
+                    simple : chaque peau mérite des soins sains, efficaces et respectueux de l'environnement.</p>
+
+
+                <h2>Notre gamme </h2>
+                <p>Nous proposons une large gamme de soins cosmétiques :</p>
+                <ul>
+                    <li>Soins du visage (nettoyants, hydratants, masques)</li>
+                    <li>Soins corporels (laits, gommages, huiles)</li>
+                    <li>Soins dentaires (blanchissement naturel)</li>
+                    <li>Compléments minceur et bien-être</li>
+                    <li>Parfums et accessoires de beauté</li>
+                </ul>
+
+                <h2>Notre engagement de qualité</h2>
+                <p>Chaque produit qui porte notre label <strong>Unshakable Perfection</strong> est rigoureusement testé
+                    et sélectionné. Nous travaillons main dans la main avec des laboratoires certifiés et des artisans
+                    locaux pour garantir :</p>
+                <ul>
+                    <li>✅ Des ingrédients traçables et naturels (jusqu'à 98% d'origine naturelle)</li>
+                    <li>✅ Des emballages éco-responsables et recyclables</li>
+                    <li>✅ Une transparence totale sur nos compositions</li>
+                </ul>
+            </div>
+
+            <!-- 🎯 RECOMMANDATIONS PERSONNALISÉES -->
+            <div class="recommendations">
+                <h3>✨ Nos recommandations pour vous</h3>
+
+                <div id="recDry" class="rec-content">
+                    <p><strong>💧 Pour peau sèche :</strong></p>
+                    <ul>
+                        <li>🧴 <strong>Crème biocos</strong> – Hydratation intense 24h</li>
+                        <li>🌿 <strong>Huile Velour</strong> – Nourrit et répare la barrière cutanée</li>
+                        <li>🥑 <strong>Gommage Rice</strong> – Exfoliation douce sans agresser</li>
+                        <li>💦 <strong>Lait Facefresh</strong> – Nettoyage crémeux non desséchant</li>
+                    </ul>
+                </div>
+
+                <div id="recOily" class="rec-content">
+                    <p><strong>✨ Pour peau grasse :</strong></p>
+                    <ul>
+                        <li>🍃 <strong>Facefresh bleu</strong> – Matifie et purifie les pores</li>
+                        <li>🍋 <strong>Gel Intime fraîcheur</strong> – Équilibre le sébum</li>
+                        <li>🧼 <strong>Gel douche gommant</strong> – Exfolie sans obstruer</li>
+                        <li>🌸 <strong>Crème Solaire légère</strong> – Protection non comédogène</li>
+                    </ul>
+                </div>
+
+                <div id="recCombination" class="rec-content">
+                    <p><strong>⚖️ Pour peau mixte :</strong></p>
+                    <ul>
+                        <li>🍯 <strong>Gamme yusma</strong> – Équilibre zones grasses et sèches</li>
+                        <li>🧴 <strong>Crème biocos rose</strong> – Hydratation ciblée</li>
+                        <li>🌸 <strong>Facefresh rose</strong> – Doux pour les joues, efficace sur la zone T</li>
+                        <li>🌙 <strong>Soin corporel équilibrant</strong> – Texture légère</li>
+                    </ul>
+                </div>
+
+                <div id="recSensitive" class="rec-content">
+                    <p><strong>🌸 Pour peau sensible :</strong></p>
+                    <ul>
+                        <li>🌿 <strong>Carimo Nature</strong> – 100% naturel, sans parfum ajouté</li>
+                        <li>🥛 <strong>Lait yusma</strong> – Nettoyage apaisant</li>
+                        <li>🛡️ <strong>Crème épilatoire douce</strong> – Formule hypoallergénique</li>
+                        <li>💧 <strong>Eau florale apaisante</strong> – Calme rougeurs et irritations</li>
+                    </ul>
+                </div>
+
+                <div id="recMature" class="rec-content">
+                    <p><strong>🌟 Pour peau mature :</strong></p>
+                    <ul>
+                        <li>✨ <strong>Facefresh gold</strong> – Anti-âge, boost de collagène</li>
+                        <li>🍊 <strong>Gellule Minceur + fermeté</strong> – Action raffermissante</li>
+                        <li>💎 <strong>Parfum luxe</strong> – Pour une touche d'élégance</li>
+                        <li>🧴 <strong>Crème régénérante nuit</strong> – Réparation cellulaire</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bloc mission -->
+            <div class="about-mission">
+                <h2>🎯 Notre mission : révéler votre beauté naturelle</h2>
+                <p>Chez Unshakable Perfection, nous croyons que la vraie beauté vient de l'intérieur. C'est pourquoi
+                    nous sélectionnons avec exigence chaque produits qui compose nos soins. Notre promesse : vous
+                    offrir des cosmétiques efficaces, respectueux de votre peau et de l'environnement.</p>
+            </div>
+
+            <!-- Signature -->
+            <div class="signature">
+                <p><strong>Unshakable Perfection</strong><br>
+                    Votre beauté, inébranlable. ✨</p>
+            </div>
+        </main>
+    </div>
+   
+
+    <script src="A propos.js"></script>
+
+</body>
+
+</html>
